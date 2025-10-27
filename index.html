@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group E Calculator</title>
+  </head>
+  <link rel="stylesheet" href="./style.css">
+<body>
+
+  <!-- CALCULATOR SECTION -->
+  <div class="calculator">
+    <h2>Group E Calculator</h2>
+    <input type="text" id="display" class="display" disabled>
+    <div class="buttons">
+      <button onclick="clearDisplay()" class="clear">C</button>
+      <button onclick="deleteLast()">DEL</button>
+      <button onclick="append('%')">%</button>
+      <button onclick="append('/')">÷</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('*')">×</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('-')">−</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('+')">+</button>
+
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button onclick="calculate()" class="operator">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+
+    function append(value) {
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = "";
+    }
+
+    function deleteLast() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = "Error";
+      }
+    }
+  </script>
+
+    <!-- MEMBERS SECTION -->
+  <div class="members">
+    <h3>Group E Members</h3>
+    <p>1. Jafar Ibrahim Abdullahi 0173</p>
+    <p> 2.manir isah gamb</p>
+    <p>3. Sadiq Abubakar Hamma ND/COM/23/0226</p>
+    <p>4.Abdullahi  Salihu Ibrahim 0242</p>
+    <p>5. Imam Balarabe Musa</p>
+    <p>6. Mustapha Haruna</p>
+    <p>7. Zaharadden Ibrahim 0062</p>
+    <p>8. Abdurrahman Lawan Darma ND/COM/23/0165</p>
+    <p>9. Abbani Abdujaleel Ibrahim</p>
+    <p>10. Imam Abdulkarim</p>
+    <p>11. Sulaiman Murtala Yusuf</p>
+  </div>
+
+</body>
+</html>
